@@ -1,6 +1,6 @@
 # kora_mdt agent guide
 
-`kora_mdt` is a Kora records terminal for police, judge and medical jobs (`/mdt`), plus the Ammu-Nation weapon licence range and firearm registry. Layout: `fxmanifest.lua`, `config.lua` (`Config.mdt`), `shared/required.lua` (required-field rules shared by client and server), `server/schema.lua` and `server/boot.lua` (tables and startup), `server/main.lua` (callbacks, events, role checks, range and analysis logic), `client/terminal.lua` (the `kora_lib` NUI app), `client/main.lua` (command, range, targets, clerk ped), `test/` (offline Lua smoke tests, `./test/run.sh`) and `tests/` (kora_qa feature files).
+`kora_mdt` is a Kora records terminal for police, judge and medical jobs (`/mdt`), plus the Ammu-Nation weapon licence range and firearm registry. Layout: `fxmanifest.lua`, `config.lua` (`Config.mdt`), `shared/required.lua` (required-field rules shared by client and server), `server/schema.lua` and `server/boot.lua` (tables and startup), `server/main.lua` (callbacks, events, role checks, range and analysis logic), `client/terminal.lua` (the `kora_lib` NUI app), `client/main.lua` (command, range, targets, clerk ped), `.workspace/test/` (offline Lua smoke tests, `./.workspace/test/run.sh`) and `tests/` (kora_qa feature files).
 
 ## Documentation
 
@@ -12,7 +12,7 @@ Docs rules: plain Markdown with `title`/`sidebar_position` front matter (no `id`
 
 ## Shared contribution standards
 
-Read [CONTRIBUTING.md](CONTRIBUTING.md) before editing. Humans and agents follow
+Read [CONTRIBUTING.md](.github/CONTRIBUTING.md) before editing. Humans and agents follow
 the same Kora standards and self-contained local Lua checks. Preserve the domain
 constraints above and in module guides; record policy conflicts explicitly.
 

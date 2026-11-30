@@ -28,6 +28,6 @@ sidebar_position: 12
 - **Unbounded option list.** `kora_mdt:server:reportOptions` has no `LIMIT` and returns every report to fill pickers, so it grows with the table.
 - **No charge deactivation.** The `active` column is read but nothing sets it to 0; charges removed from `Config.mdt.charges` stay in the database.
 - **Unused callback.** `kora_mdt:server:canManageCharges` is registered but not called by this resource.
-- **README items not found in code.** The README mentions migrations at "version 4" and "version 5" and a one-time collation conversion guarded by `information_schema`. This repository has no migration code; the smoke test `test/smoke/collation.lua` asserts that startup only applies the schema. Any conversion would have to happen inside `kora_sql`, which was not checked.
+- **README items not found in code.** The README mentions migrations at "version 4" and "version 5" and a one-time collation conversion guarded by `information_schema`. This repository has no migration code; the smoke test `.workspace/test/smoke/collation.lua` asserts that startup only applies the schema. Any conversion would have to happen inside `kora_sql`, which was not checked.
 - **QA feature file.** `tests/checklist-police-and-ems.feature` gives the item `weaponlicense` for the shop scenario, but the code reads the licence from player metadata and `kora_mdt_licences`, not from an item.
 - **Not audited.** Weapon licence issuance, firearm registration and casing analysis write no audit row.

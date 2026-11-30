@@ -1,5 +1,5 @@
 -- Behavioural check: failed boot paths emit Kora.logging calls (not print) with the error in fields.
-local h = dofile('test/harness.lua')
+local h = dofile('.workspace/test/harness.lua')
 
 local function run(sqlOverrides)
     local calls = {}

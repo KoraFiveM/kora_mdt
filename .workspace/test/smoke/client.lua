@@ -1,4 +1,4 @@
-local h = dofile('test/harness.lua')
+local h = dofile('.workspace/test/harness.lua')
 
 local VEC3 = {}
 VEC3.__index = VEC3

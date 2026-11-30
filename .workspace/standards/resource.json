@@ -20,17 +20,17 @@
       "fxmanifest.lua"
     ],
     "test": [
-      "test/harness.lua",
-      "test/mocks.lua",
-      "test/smoke/client.lua",
-      "test/smoke/collation.lua",
-      "test/smoke/server.lua"
+      ".workspace/test/harness.lua",
+      ".workspace/test/mocks.lua",
+      ".workspace/test/smoke/client.lua",
+      ".workspace/test/smoke/collation.lua",
+      ".workspace/test/smoke/server.lua"
     ]
   },
   "exclude": [
     ".git/*",
     ".github/*",
-    ".standards/*",
+    ".workspace/standards/*",
     "node_modules/*",
     "**/node_modules/*",
     "vendor/*",
