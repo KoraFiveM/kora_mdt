@@ -1,5 +1,5 @@
-local h = dofile('test/harness.lua')
-local handle = dofile('test/mocks.lua').install()
+local h = dofile('.workspace/test/harness.lua')
+local handle = dofile('.workspace/test/mocks.lua').install()
 dofile('config.lua')
 dofile('shared/required.lua')
 dofile('server/main.lua')

@@ -70,7 +70,7 @@ Tables created before they declared `utf8mb4_unicode_ci` are converted once on s
 
 ## Tests
 
-Run `./test/run.sh` from this resource. The smoke suite covers role enforcement,
+Run `./.workspace/test/run.sh` from this resource. The smoke suite covers role enforcement,
 bounded searches, report validation and audit behavior, warrant and BOLO state
 transitions, weapon qualification, and evidence-analysis proof handling.
 

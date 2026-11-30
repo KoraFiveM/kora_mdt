@@ -1,7 +1,7 @@
 -- Guards against "Illegal mix of collations": kora_mdt_* tables must be
 -- utf8mb4_unicode_ci (like kora_core's players table) and any join/compare
 -- between a kora_mdt_* column and an external table must pin COLLATE on both sides.
-local h = dofile('test/harness.lua')
+local h = dofile('.workspace/test/harness.lua')
 
 local COLLATION = 'utf8mb4_unicode_ci'
 
