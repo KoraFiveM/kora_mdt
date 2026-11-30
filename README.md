@@ -9,10 +9,10 @@
 
 # kora_mdt
 
-`kora_mdt` is the first-party qbcore2 records and operations terminal. It uses
+`kora_mdt` is the Kora framework's police, court and medical records and operations terminal. It uses
 kora_lib's AppShell, kora_sql (tables declared in `server/schema.lua`), and server-owned role checks.
 
-## Current features
+## Features
 
 - Operations dashboard with open report, case, warrant, and BOLO counts
 - Partial citizen search by name, citizen ID, or phone number
@@ -83,12 +83,14 @@ permission management.
 
 Full documentation: see [docs/](docs/index.md).
 
-## Install
+## Requirements and installation
+
+The normal path is the Kora installer / txAdmin recipe. Manually:
 
 1. Install with the [Kora installer](https://github.com/KoraFiveM/kora-installer) or the [txAdmin recipe](https://github.com/KoraFiveM/txAdminRecipe), or copy this folder into your `resources` directory.
-2. Make sure its dependencies start first: `kora_lib`, `kora_sql`, `kora_core`, `kora_inventory`, `kora_police`, `kora_target`, `kora_dispatch`.
+2. Required (manifest dependencies), started before it: `kora_lib`, `kora_sql`, `kora_core`, `kora_inventory`, `kora_police`, `kora_target`, `kora_dispatch`.
 3. Add `ensure kora_mdt` to your `server.cfg`.
 
 ## Configuration
 
-Settings live in `shared/config.lua`. Debug output is off by default.
+Settings live in `config.lua` (roles, duty requirement, `Config.mdt.*` options described above). Debug output is off by default.
