@@ -20,14 +20,13 @@ sidebar_position: 12
 
 ## Known caveats and code discrepancies
 
-- **Qualification minigame is not used.** `beginQualification` in `server/main.lua` is never called. The licence is issued as soon as the last training round is counted, so `Config.mdt.weaponLicence.qualification`, `kora_mdt:server:completeWeaponLicence` and `kora_mdt:client:weaponLicenceQualification` have no effect. The README and the QA scenario ("pass the skillbar") describe a step that does not happen.
+- **Qualification minigame is not used.** `beginQualification` in `server/main.lua` is never called. The licence is issued as soon as the last training round is counted, so `Config.mdt.weaponLicence.qualification`, `kora_mdt:server:completeWeaponLicence` and `kora_mdt:client:weaponLicenceQualification` have no effect. The README describes a step that does not happen.
 - **`kora_dispatch` is declared but unused.** The manifest lists it as a dependency; no code here references it. The README's "live dispatch" item is listed only as a future area.
 - **`player_vehicles` is an undeclared table dependency.** If it is missing, vehicle search silently returns an empty list and the vehicle record returns "not found".
-- **Warrant wording.** The `warrantDefaultDays` description and the QA scenario name say judge, but police can also issue warrants (the server checks the police domain, which judges also pass).
+- **Warrant wording.** The `warrantDefaultDays` description says judge, but police can also issue warrants (the server checks the police domain, which judges also pass).
 - **Firearm registry in the terminal.** It always calls the clerk-gated callback, so it only works away from a clerk in `lookupMode = 'mdt'`. The clerk ped is spawned in both modes.
 - **Unbounded option list.** `kora_mdt:server:reportOptions` has no `LIMIT` and returns every report to fill pickers, so it grows with the table.
 - **No charge deactivation.** The `active` column is read but nothing sets it to 0; charges removed from `Config.mdt.charges` stay in the database.
 - **Unused callback.** `kora_mdt:server:canManageCharges` is registered but not called by this resource.
 - **README items not found in code.** The README mentions migrations at "version 4" and "version 5" and a one-time collation conversion guarded by `information_schema`. This repository has no migration code; the smoke test `.workspace/test/smoke/collation.lua` asserts that startup only applies the schema. Any conversion would have to happen inside `kora_sql`, which was not checked.
-- **QA feature file.** `tests/checklist-police-and-ems.feature` gives the item `weaponlicense` for the shop scenario, but the code reads the licence from player metadata and `kora_mdt_licences`, not from an item.
 - **Not audited.** Weapon licence issuance, firearm registration and casing analysis write no audit row.

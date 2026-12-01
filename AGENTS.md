@@ -1,6 +1,6 @@
 # kora_mdt agent guide
 
-`kora_mdt` is a Kora records terminal for police, judge and medical jobs (`/mdt`), plus the Ammu-Nation weapon licence range and firearm registry. Layout: `fxmanifest.lua`, `config.lua` (`Config.mdt`), `shared/required.lua` (required-field rules shared by client and server), `server/schema.lua` and `server/boot.lua` (tables and startup), `server/main.lua` (callbacks, events, role checks, range and analysis logic), `client/terminal.lua` (the `kora_lib` NUI app), `client/main.lua` (command, range, targets, clerk ped), `.workspace/test/` (offline Lua smoke tests, `./.workspace/test/run.sh`) `.workspace/qa/` (kora_qa feature files) and `.workspace/docs/` (docs).
+`kora_mdt` is a Kora records terminal for police, judge and medical jobs (`/mdt`), plus the Ammu-Nation weapon licence range and firearm registry. Layout: `fxmanifest.lua`, `config.lua` (`Config.mdt`), `shared/required.lua` (required-field rules shared by client and server), `server/schema.lua` and `server/boot.lua` (tables and startup), `server/main.lua` (callbacks, events, role checks, range and analysis logic), `client/terminal.lua` (the `kora_lib` NUI app), `client/main.lua` (command, range, targets, clerk ped), `.workspace/test/` (offline Lua smoke tests, `./.workspace/test/run.sh`) and `.workspace/docs/` (docs).
 
 ## Documentation
 
