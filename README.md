@@ -81,7 +81,7 @@ reports, evidence chain of custody, case assignment and notes, live dispatch and
 unit status integration, impound history, personnel/FTO tools, and rank-based
 permission management.
 
-Full documentation: see [docs/](docs/index.md).
+Full documentation: see [.workspace/docs/](.workspace/docs/index.md).
 
 ## Requirements and installation
 

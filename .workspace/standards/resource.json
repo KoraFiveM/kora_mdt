@@ -7,7 +7,7 @@
       "client/terminal.lua"
     ],
     "server": [
-      "kora_versioncheck.lua",
+      "server/kora_versioncheck.lua",
       "server/boot.lua",
       "server/main.lua",
       "server/schema.lua"
@@ -44,7 +44,7 @@
     "txData/*",
     "storage/*",
     "stream/*",
-    "docs/*",
+    ".workspace/docs/*",
     "__pycache__/*",
     "modules/lookup/data/*"
   ],
