@@ -97,4 +97,3 @@ No SQL import is needed. On start the server waits up to 60 seconds for `kora_sq
 ## Testing
 
 - `./.workspace/test/run.sh` runs the offline Lua smoke tests in `.workspace/test/smoke/` (plain Lua, no FiveM). It needs a `lua` binary, or set `LUA`.
-- `tests/checklist-police-and-ems.feature` holds manual QA scenarios registered with `qa_feature` in `fxmanifest.lua`. Some of its steps are out of date, see [Troubleshooting](./troubleshooting.md).
