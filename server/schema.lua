@@ -2,7 +2,8 @@ local TS = { raw = 'CURRENT_TIMESTAMP' }
 
 KoraMdtSchema = {
     {
-        name = 'kora_mdt_licences', collate = 'utf8mb4_unicode_ci',
+        name = 'kora_mdt_licences',
+        collate = 'utf8mb4_unicode_ci',
         columns = {
             { name = 'citizenid', type = 'varchar(64)' },
             { name = 'licence_type', type = 'varchar(32)' },
@@ -13,7 +14,8 @@ KoraMdtSchema = {
         indexes = { { name = 'uq_mdt_licence_number', columns = { 'licence_number' }, unique = true } },
     },
     {
-        name = 'kora_mdt_firearms', collate = 'utf8mb4_unicode_ci',
+        name = 'kora_mdt_firearms',
+        collate = 'utf8mb4_unicode_ci',
         columns = {
             { name = 'serial', type = 'varchar(96)' },
             { name = 'weapon_name', type = 'varchar(96)' },
@@ -29,7 +31,8 @@ KoraMdtSchema = {
         },
     },
     {
-        name = 'kora_mdt_charges', collate = 'utf8mb4_unicode_ci',
+        name = 'kora_mdt_charges',
+        collate = 'utf8mb4_unicode_ci',
         columns = {
             { name = 'code', type = 'varchar(32)' },
             { name = 'label', type = 'varchar(128)' },
@@ -39,7 +42,8 @@ KoraMdtSchema = {
         primary = { 'code' },
     },
     {
-        name = 'kora_mdt_criminal_records', collate = 'utf8mb4_unicode_ci',
+        name = 'kora_mdt_criminal_records',
+        collate = 'utf8mb4_unicode_ci',
         columns = {
             { name = 'id', type = 'bigint', unsigned = true, auto_increment = true },
             { name = 'citizenid', type = 'varchar(64)' },
@@ -52,7 +56,8 @@ KoraMdtSchema = {
         indexes = { { name = 'idx_mdt_criminal_citizen', columns = { 'citizenid' } } },
     },
     {
-        name = 'kora_mdt_medical_records', collate = 'utf8mb4_unicode_ci',
+        name = 'kora_mdt_medical_records',
+        collate = 'utf8mb4_unicode_ci',
         columns = {
             { name = 'id', type = 'bigint', unsigned = true, auto_increment = true },
             { name = 'citizenid', type = 'varchar(64)' },
@@ -64,16 +69,29 @@ KoraMdtSchema = {
         indexes = { { name = 'idx_mdt_medical_citizen', columns = { 'citizenid' } } },
     },
     {
-        name = 'kora_mdt_reports', collate = 'utf8mb4_unicode_ci',
+        name = 'kora_mdt_reports',
+        collate = 'utf8mb4_unicode_ci',
         columns = {
             { name = 'id', type = 'bigint', unsigned = true, auto_increment = true },
             { name = 'title', type = 'varchar(160)' },
             { name = 'narrative', type = 'text' },
             { name = 'status', type = 'enum', values = { 'open', 'closed' }, default = 'open' },
             { name = 'subject_citizenid', type = 'varchar(64)', null = true, default = Kora.sql.NULL },
-            { name = 'subject_text', type = 'varchar(96)', null = true, default = Kora.sql.NULL, after = 'subject_citizenid' },
+            {
+                name = 'subject_text',
+                type = 'varchar(96)',
+                null = true,
+                default = Kora.sql.NULL,
+                after = 'subject_citizenid',
+            },
             { name = 'charge_code', type = 'varchar(32)', null = true, default = Kora.sql.NULL },
-            { name = 'charge_text', type = 'varchar(128)', null = true, default = Kora.sql.NULL, after = 'charge_code' },
+            {
+                name = 'charge_text',
+                type = 'varchar(128)',
+                null = true,
+                default = Kora.sql.NULL,
+                after = 'charge_code',
+            },
             { name = 'author_citizenid', type = 'varchar(64)' },
             { name = 'created_at', type = 'timestamp', default = TS },
             { name = 'updated_at', type = 'timestamp', default = TS, on_update = 'CURRENT_TIMESTAMP' },
@@ -85,7 +103,8 @@ KoraMdtSchema = {
         },
     },
     {
-        name = 'kora_mdt_cases', collate = 'utf8mb4_unicode_ci',
+        name = 'kora_mdt_cases',
+        collate = 'utf8mb4_unicode_ci',
         columns = {
             { name = 'id', type = 'bigint', unsigned = true, auto_increment = true },
             { name = 'title', type = 'varchar(160)' },
@@ -100,7 +119,8 @@ KoraMdtSchema = {
         indexes = { { name = 'idx_mdt_cases_status_updated', columns = { 'status', 'updated_at' } } },
     },
     {
-        name = 'kora_mdt_case_reports', collate = 'utf8mb4_unicode_ci',
+        name = 'kora_mdt_case_reports',
+        collate = 'utf8mb4_unicode_ci',
         columns = {
             { name = 'case_id', type = 'bigint', unsigned = true },
             { name = 'report_id', type = 'bigint', unsigned = true },
@@ -109,7 +129,8 @@ KoraMdtSchema = {
         indexes = { { name = 'idx_mdt_case_reports_report', columns = { 'report_id' } } },
     },
     {
-        name = 'kora_mdt_warrants', collate = 'utf8mb4_unicode_ci',
+        name = 'kora_mdt_warrants',
+        collate = 'utf8mb4_unicode_ci',
         columns = {
             { name = 'id', type = 'bigint', unsigned = true, auto_increment = true },
             { name = 'citizenid', type = 'varchar(64)' },
@@ -128,13 +149,26 @@ KoraMdtSchema = {
         },
     },
     {
-        name = 'kora_mdt_bolos', collate = 'utf8mb4_unicode_ci',
+        name = 'kora_mdt_bolos',
+        collate = 'utf8mb4_unicode_ci',
         columns = {
             { name = 'id', type = 'bigint', unsigned = true, auto_increment = true },
             { name = 'subject_type', type = 'enum', values = { 'person', 'vehicle' } },
             { name = 'subject_identifier', type = 'varchar(96)' },
-            { name = 'subject_text', type = 'varchar(96)', null = true, default = Kora.sql.NULL, after = 'subject_identifier' },
-            { name = 'subject_label', type = 'varchar(160)', null = true, default = Kora.sql.NULL, after = 'subject_identifier' },
+            {
+                name = 'subject_text',
+                type = 'varchar(96)',
+                null = true,
+                default = Kora.sql.NULL,
+                after = 'subject_identifier',
+            },
+            {
+                name = 'subject_label',
+                type = 'varchar(160)',
+                null = true,
+                default = Kora.sql.NULL,
+                after = 'subject_identifier',
+            },
             { name = 'title', type = 'varchar(160)' },
             { name = 'description', type = 'varchar(1500)' },
             { name = 'status', type = 'enum', values = { 'active', 'resolved' }, default = 'active' },
@@ -150,7 +184,8 @@ KoraMdtSchema = {
         },
     },
     {
-        name = 'kora_mdt_audit_log', collate = 'utf8mb4_unicode_ci',
+        name = 'kora_mdt_audit_log',
+        collate = 'utf8mb4_unicode_ci',
         columns = {
             { name = 'id', type = 'bigint', unsigned = true, auto_increment = true },
             { name = 'actor_citizenid', type = 'varchar(64)' },

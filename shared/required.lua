@@ -39,16 +39,24 @@ local fields = {
 
 function MdtRequired.isRequired(form, field)
     local spec = fields[form] and fields[form][field]
-    if not spec then return false end
-    if spec.fixed then return true end
+    if not spec then
+        return false
+    end
+    if spec.fixed then
+        return true
+    end
     local mdt = Config and Config.mdt or {}
     local configured = mdt.requiredFields and mdt.requiredFields[form]
     if configured and configured[field] ~= nil then
-        if configured[field] == true then return true end
+        if configured[field] == true then
+            return true
+        end
     elseif spec.default then
         return true
     end
-    if spec.legacy and mdt.reports and mdt.reports[spec.legacy] == true then return true end
+    if spec.legacy and mdt.reports and mdt.reports[spec.legacy] == true then
+        return true
+    end
     return false
 end
 
